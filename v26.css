@@ -14,3 +14,6 @@
 .avb.win #lg3 stop:last-child{stop-color:rgba(43,227,122,0)}
 /* 5. wheel card a bit wider: Claim buttons fully off-screen at start, Cashback/Vault amounts partly visible */
 .rw4 .rc.w{width:max(256px,calc(100vw - 150px))}
+/* t57u: Aviator block background = official Spribe Aviator key art (spribe.co title art, cropped to the block ratio 1122x396) instead of the lion */
+.avb-bg{object-fit:cover;object-position:100% 50%;opacity:.62}
+.avb:before{background:linear-gradient(90deg,rgba(8,8,8,.94) 18%,rgba(8,8,8,.72) 52%,rgba(8,8,8,.25))}
