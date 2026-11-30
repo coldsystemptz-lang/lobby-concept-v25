@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>html,body{margin:0;background:transparent;overflow:hidden}#t{width:100%}</style></head><body><div id="t"></div>
+<!-- one BetBy BTRenderer per document (bt-renderer only hands settings to the first instance on a page), like 100xbet.live's own iframe -->
+<script src="https://ui.invisiblesport.com/bt-renderer.min.js" onerror="parent.bb22fail&&parent.bb22fail()"></script>
+<script>
+(function(){var ph=new URLSearchParams(location.search).get('ph')||'operator_page',P=window.parent||{};
+if(typeof window.BTRenderer!=='function'){P.bb22fail&&P.bb22fail();return}
+new window.BTRenderer().initialize({brand_id:'2639040711848235010',token:null,themeName:'100xbet',lang:'en',target:document.getElementById('t'),widgetName:'promo',
+ widgetParams:{placeholder:ph,
+  onOutcomeClick:function(e){P.bb22out&&P.bb22out(ph,e)},
+  onBannerClick:function(e){P.bb22nav&&P.bb22nav(e&&e.url)},
+  goToClick:function(e){P.bb22nav&&P.bb22nav(e&&e.url&&decodeURIComponent(e.url))}},
+ onLogin:function(){},onRegister:function(){},onRecharge:function(){},onTokenExpired:function(){return Promise.resolve(null)}});
+})();
+</script></body></html>

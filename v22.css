@@ -1,0 +1,27 @@
+/* v22: bettable-only sport tab */
+a.bt{text-decoration:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sl-o.bt.sel,.lsw-o.bt.sel{background:#FFD84A!important;color:#070707!important;box-shadow:0 0 0 2px rgba(255,216,74,.35)}
+.sl-o.bt.sel small,.lsw-o.bt.sel small{color:rgba(7,7,7,.6)!important}
+.bb-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px;margin-bottom:18px;scrollbar-width:none}
+.bb-row::-webkit-scrollbar{display:none}
+.bb-c{flex:0 0 368px;scroll-snap-align:start;position:relative;min-height:222px}
+.bb-c .bb-t{position:relative;width:368px}
+.bb-c.snap .bb-t img{display:block;width:368px;max-width:none}
+.bb-hs{position:absolute;border-radius:8px}
+.bb-hs.sel{box-shadow:0 0 0 2px #FFD84A inset;background:rgba(255,216,74,.18)}
+.h2 .bb-src{font-size:11px;font-weight:700;color:rgba(255,255,255,.45)}
+.bs22{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;justify-content:center;pointer-events:none;transform:translateY(110%);transition:transform .32s cubic-bezier(.2,.9,.3,1.1)}
+.bs22.on{transform:none}
+.bs22-c{width:100%;max-width:420px;margin:0 10px 104px;background:#16130a;border:1px solid rgba(255,216,74,.45);border-radius:18px;padding:13px 15px 12px;box-shadow:0 12px 40px rgba(0,0,0,.6);font-family:Manrope,sans-serif;color:#fff}
+.bs22-h{display:flex;align-items:center;gap:8px;font-size:14px}
+.bs22-h em{margin-left:auto;font-style:normal;font-weight:800;color:#070707;background:#FFD84A;border-radius:8px;padding:3px 9px;font-size:14px}
+.bs22-ok{width:20px;height:20px;border-radius:50%;background:#22d36b;color:#070707;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:12px}
+.bs22-s{margin:7px 0 8px;font-size:13px;font-weight:700;color:rgba(255,255,255,.85)}
+.bs22-g{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#FFD84A}
+.bs22-g i{width:14px;height:14px;border:2px solid rgba(255,216,74,.3);border-top-color:#FFD84A;border-radius:50%;animation:bs22r .8s linear infinite}
+@keyframes bs22r{to{transform:rotate(360deg)}}
+.bs22-u{margin-top:6px;font-size:10px;color:rgba(255,255,255,.38);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.lsw:has(#s0.on) .lsw-ft{display:none}
+.bb-f{display:block;width:368px;height:244px;border:0;background:transparent}
+.bb-c.snap .bb-f{display:none}
+.tabs{overflow-x:visible;overflow-y:clip}

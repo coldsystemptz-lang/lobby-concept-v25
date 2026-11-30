@@ -1,0 +1,25 @@
+/* v25: no own betslip sheet — the Betslip is shown only the way the live site does it (nav button), tap -> real BetBy betslip */
+.bs22{display:none!important}
+/* t51u: clean banner art, slide ratio = art ratio (no blurred fields), no reflection; gap to rewards = 12px */
+.amb .frame{aspect-ratio:1310/432}
+.amb .frame img{object-fit:cover}
+.amb .refl{display:none}
+.amb .glow img{top:84px;height:150px}
+#rw{padding-top:12px}
+/* t52u: one side gutter for every lobby block (header and the site's bottom nav untouched) */
+:root{--side:8px}
+.amb{padding-left:var(--side);padding-right:var(--side)}
+.rw,.rw4{padding-left:var(--side);padding-right:var(--side);scroll-padding-left:var(--side);scroll-padding-right:var(--side)}
+.lsw3{margin-left:var(--side);margin-right:var(--side)}
+.avb{margin-left:var(--side);margin-right:var(--side)}
+.tr-sc{padding-left:var(--side);padding-right:var(--side);scroll-padding-left:var(--side)}
+.tr-sl{width:calc(100% - 56px)}
+.rz{margin-left:var(--side);margin-right:var(--side)}
+.h2{padding-left:var(--side);padding-right:var(--side)}
+.ql{padding-left:var(--side);padding-right:var(--side)}
+.tick .row{padding-left:var(--side);padding-right:var(--side)}
+.fst{margin-left:var(--side);margin-right:var(--side)}
+.sl{margin-left:var(--side);margin-right:var(--side)}
+.bb-row{padding-left:var(--side);padding-right:var(--side);scroll-padding-left:var(--side)}
+.up{padding-left:var(--side);padding-right:var(--side);scroll-padding-left:var(--side)}
+.rft-in{padding-left:var(--side);padding-right:var(--side)}
