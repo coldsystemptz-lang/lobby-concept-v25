@@ -29,8 +29,7 @@ fr.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false
 /* --- Aviator: illustrative multiplier animation (not real round data) --- */
 var rs=performance.now(),crash=2.47,flown=false,hold=0;
 TICK.push(function(now){if(cur!==1||now<hold)return;var s=(now-rs)/1000,m=Math.exp(.16*s);
- if(m>=crash){if(!flown){flown=true;$('mx').textContent=crash.toFixed(2)+'x';$('mx').classList.add('fl');$('cst').textContent='Flew away · next round';hold=now+1500}
-  else{crash=crash==2.47?1.86:(crash==1.86?3.12:2.47);rs=now;flown=false;$('mx').classList.remove('fl');$('cst').textContent='Round in progress'}return}
+ if(m>=crash){/* v26: no red 'flew away' phase - a new round starts right away with a growing green multiplier */crash=crash==2.47?1.86:(crash==1.86?3.12:2.47);rs=now;$('mx').classList.remove('fl');$('cst').textContent='Round in progress';m=1;s=0}
  $('mx').textContent=m.toFixed(2)+'x';var tm=Math.log(crash)/.16,p=Math.min(1,s/Math.max(tm,5.6)),pts=[];
  for(var i=0;i<=24;i++){var u=i/24*p,x=u*210+4,y=86-Math.pow(u,2.1)*72;pts.push(x.toFixed(1)+','+y.toFixed(1))}
  $('crv').setAttribute('d','M'+pts.join(' L'));$('crvF').setAttribute('d','M4,90 L'+pts.join(' L')+' L'+(p*210+4).toFixed(1)+',90 Z')});
