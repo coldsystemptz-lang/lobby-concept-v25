@@ -29,11 +29,13 @@ fr.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false
 /* --- Aviator: illustrative multiplier animation (not real round data) --- */
 var rs=performance.now(),crash=2.47,flown=false,hold=0;
 TICK.push(function(now){if(cur!==1||now<hold)return;var s=(now-rs)/1000,m=Math.exp(.16*s);
- if(m>=crash){/* v26: no red 'flew away' phase - a new round starts right away with a growing green multiplier */crash=crash==2.47?1.86:(crash==1.86?3.12:2.47);rs=now;$('mx').classList.remove('fl');$('cst').textContent='Round in progress';m=1;s=0}
+ if(m>=crash){/* v26b: round over -> final multiplier shown in green as the win (no red), a few seconds, then a new round */
+  if(!flown){flown=true;$('mx').textContent=crash.toFixed(2)+'x';$('mx').classList.add('win');$('avb').classList.add('win');$('cst').textContent='Last win · next round soon';hold=now+3200}
+  else{crash=crash==2.47?1.86:(crash==1.86?3.12:2.47);rs=now;flown=false;$('mx').classList.remove('win','fl');$('avb').classList.remove('win');$('cst').textContent='Round in progress'}return}
  $('mx').textContent=m.toFixed(2)+'x';var tm=Math.log(crash)/.16,p=Math.min(1,s/Math.max(tm,5.6)),pts=[];
  for(var i=0;i<=24;i++){var u=i/24*p,x=u*210+4,y=86-Math.pow(u,2.1)*72;pts.push(x.toFixed(1)+','+y.toFixed(1))}
  $('crv').setAttribute('d','M'+pts.join(' L'));$('crvF').setAttribute('d','M4,90 L'+pts.join(' L')+' L'+(p*210+4).toFixed(1)+',90 Z')});
-window.lobbyAviator=function(x){hold=1e15;$('mx').textContent=x.toFixed(2)+'x';$('mx').classList.remove('fl');$('cst').textContent='Round in progress';var p=.62,pts=[];for(var i=0;i<=24;i++){var u=i/24*p;pts.push((u*210+4).toFixed(1)+','+(86-Math.pow(u,2.1)*72).toFixed(1))}$('crv').setAttribute('d','M'+pts.join(' L'));$('crvF').setAttribute('d','M4,90 L'+pts.join(' L')+' L'+(p*210+4).toFixed(1)+',90 Z')};
+window.lobbyAviator=function(x,win){hold=1e15;$('mx').classList.toggle('win',!!win);$('avb').classList.toggle('win',!!win);setTimeout(function(){if(win)$('cst').textContent='Last win · next round soon'},0);$('mx').textContent=x.toFixed(2)+'x';$('mx').classList.remove('fl');$('cst').textContent='Round in progress';var p=.62,pts=[];for(var i=0;i<=24;i++){var u=i/24*p;pts.push((u*210+4).toFixed(1)+','+(86-Math.pow(u,2.1)*72).toFixed(1))}$('crv').setAttribute('d','M'+pts.join(' L'));$('crvF').setAttribute('d','M4,90 L'+pts.join(' L')+' L'+(p*210+4).toFixed(1)+',90 Z')};
 /* --- 3-game swiper: active slide + dots --- */
 var sc=$('trs'),SL=[].slice.call(sc.querySelectorAll('.tr-sl')),DT=[].slice.call($('trd').children),ai=0;
 function act(){var x=sc.scrollLeft,best=0,bd=1e9;SL.forEach(function(s,i){var d=Math.abs(s.offsetLeft-SL[0].offsetLeft-x);if(d<bd){bd=d;best=i}});if(best===ai)return;ai=best;

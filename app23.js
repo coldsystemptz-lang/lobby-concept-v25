@@ -65,20 +65,27 @@ function W(){return fr.clientWidth}
 function place(px,anim){trk.style.transition=anim?EASE:'none';trk.style.transform='translate3d('+px+'px,0,0)'}
 function ui(i){num.innerHTML='<b>0'+(i+1)+'</b> / 0'+N;if(window.BAN23)fr.href=BAN23[i];BS.forEach(function(b,k){b.style.width=k<i?'100%':'0%'});
  G.forEach(function(g,k){g.style.transition='opacity .9s,transform 1.2s';g.style.opacity=k===i?1:0;g.style.transform='scale('+(k===i?1.15:1.3)+')'})}
-function go(p){pos=p;cur=((p-1)%N+N)%N;tShow=performance.now();place(-pos*W(),true);ui(cur);
+function go(p){/* safety: if a clone is still showing (transitionend missed), jump to the real slide first */if(pos===N+1&&p>N){place(-W(),false);trk.offsetWidth;p=p-N}else if(pos===0&&p<1){place(-N*W(),false);trk.offsetWidth;p=p+N}
+ pos=p;cur=((p-1)%N+N)%N;tShow=performance.now();place(-pos*W(),true);ui(cur);
  if(!RM)tw(1100,function(t){sh.style.transform='translateX('+lerp(-130,130,t)+'%)'},null,EIO,250)}
 trk.addEventListener('transitionend',function(){if(pos===0||pos===N+1){pos=pos===0?N:1;place(-pos*W(),false)}});
 window.addEventListener('resize',function(){place(-pos*W(),false)});
-/* touch / pointer drag: the track follows the finger; vertical page scroll stays native (touch-action:pan-y) */
-fr.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button)return;if(pos===0||pos===N+1){pos=pos===0?N:1}
- var m=getComputedStyle(trk).transform,x=m&&m!=='none'?parseFloat(m.split(',')[4]):-pos*W();drag={x0:e.clientX,y0:e.clientY,b:x,dx:0,lock:0,t:performance.now()};place(x,false)});
-window.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
- if(!drag.lock&&(Math.abs(dx)>6||Math.abs(dy)>6))drag.lock=Math.abs(dx)>Math.abs(dy)?1:2;if(drag.lock!==1)return;drag.dx=dx;place(drag.b+dx,false)});
-function end(){if(!drag)return;var d=drag;drag=null;if(d.lock!==1){go(pos);return}var v=d.dx/Math.max(1,performance.now()-d.t),th=W()*.18;
+/* drag (v26b): Touch Events for iOS Safari/Android (horizontal drag locks, vertical page scroll stays native), Pointer Events only for mouse/pen */
+function start(x,y){if(pos===0||pos===N+1){pos=pos===0?N:1}var m=getComputedStyle(trk).transform,tx=m&&m!=='none'?parseFloat(m.split(',')[4]):-pos*W();
+ drag={x0:x,y0:y,b:tx,dx:0,lock:0,t:performance.now()};place(tx,false)}
+function move(x,y){if(!drag)return false;var dx=x-drag.x0,dy=y-drag.y0;if(!drag.lock&&(Math.abs(dx)>6||Math.abs(dy)>6))drag.lock=Math.abs(dx)>Math.abs(dy)?1:2;
+ if(drag.lock!==1)return false;drag.dx=dx;place(drag.b+dx,false);return true}
+var dragged=0;
+function end(){if(!drag)return;var d=drag;drag=null;if(d.lock!==1){go(pos);return}dragged=performance.now();var v=d.dx/Math.max(1,performance.now()-d.t),th=W()*.18;
  var base=Math.round(-d.b/W());if(d.dx<-th||v<-.35)go(base+1);else if(d.dx>th||v>.35)go(base-1);else go(base)}
-window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+fr.addEventListener('touchstart',function(e){var t=e.touches[0];if(e.touches.length===1)start(t.clientX,t.clientY)},{passive:true});
+fr.addEventListener('touchmove',function(e){var t=e.touches[0];if(move(t.clientX,t.clientY)&&e.cancelable)e.preventDefault()},{passive:false});
+fr.addEventListener('touchend',end);fr.addEventListener('touchcancel',end);
+fr.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'||e.button)return;start(e.clientX,e.clientY);window.addEventListener('pointermove',pm);window.addEventListener('pointerup',pu)});
+function pm(e){move(e.clientX,e.clientY)}function pu(){window.removeEventListener('pointermove',pm);window.removeEventListener('pointerup',pu);end()}
+fr.addEventListener('click',function(e){if(performance.now()-dragged<400)e.preventDefault()});
 var VS=onScreen(document.getElementById('amb')),lastT=performance.now();
-TICK.push(function(now){var dt=now-lastT;lastT=now;if(RM||document.hidden||!VS.v||drag){tShow+=dt;return}var p=Math.max(0,Math.min(1,(now-tShow)/D));BS[cur].style.width=p*100+'%';if(p>=1)go(pos+1)});
+TICK.push(function(now){var dt=now-lastT;lastT=now;if(document.hidden||!VS.v||drag){tShow+=dt;return}var p=Math.max(0,Math.min(1,(now-tShow)/D));BS[cur].style.width=p*100+'%';if(p>=1)go(pos+1)});
 window.lobbyBanner=function(i){go(i+1);tShow=performance.now()+1e9};window.lobbyBannerState=function(){return {cur:cur,pos:pos,num:num.textContent,bars:BS.map(function(b){return b.style.width})}};
 place(-W(),false);ui(0);
 })();
